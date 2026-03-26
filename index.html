@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuardIQ MVP Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">GuardIQ | Phase 2 MVP</p>
+      <h1>GuardIQ Driver Safety System</h1>
+      <p class="subtitle">Real-time micro-tracking and emergency response for delivery drivers</p>
+    </div>
+
+    <div class="status-wrap">
+      <div class="status-pill" id="systemStatus">Monitoring Active</div>
+      <small>Micro-tracking + panic integration</small>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <h2>Driver App</h2>
+          <p>Start a delivery trip, monitor vehicle movement, and trigger an emergency alert if needed.</p>
+        </div>
+      </div>
+
+      <label for="driverName">Driver Name</label>
+      <input id="driverName" type="text" value="Sipho Dlamini" />
+
+      <label for="vehicleId">Vehicle ID</label>
+      <input id="vehicleId" type="text" value="GIQ-204" />
+
+      <label for="routeName">Route</label>
+      <input id="routeName" type="text" value="Pretoria CBD → Mamelodi" />
+
+      <div class="map-box">
+        <div class="map-grid"></div>
+        <div class="map-overlay">
+          <span>Live Vehicle Location</span>
+          <span id="trackerMode">Tracker armed</span>
+        </div>
+
+        <div class="road road-a"></div>
+        <div class="road road-b"></div>
+        <div class="route-line"></div>
+
+        <div class="route-stop start-stop">Start</div>
+        <div class="route-stop end-stop">Destination</div>
+
+        <div class="map-dot" id="mapDot"></div>
+        <div class="map-pin-label" id="driverPinLabel">Vehicle live</div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <span>Current location</span>
+          <strong id="currentLocation">Pretoria CBD Depot</strong>
+        </div>
+        <div class="info-box">
+          <span>Tracker coordinates</span>
+          <strong id="trackerReading">-25.7479, 28.2293</strong>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="startBtn" class="primary">Start Delivery</button>
+        <button id="safeBtn" class="secondary">Mark Safe</button>
+      </div>
+
+      <button id="panicBtn" class="danger">Emergency Panic Button</button>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <h2>Fleet Monitoring Dashboard</h2>
+          <p>The company can see the driver’s location, receive the alert, and dispatch a response team.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="info-box">
+          <span>Vehicle</span>
+          <strong id="dashVehicle">GIQ-204</strong>
+        </div>
+        <div class="info-box">
+          <span>Driver</span>
+          <strong id="dashDriver">Sipho Dlamini</strong>
+        </div>
+        <div class="info-box full-width">
+          <span>Status</span>
+          <strong id="dashStatus">Awaiting Trip Start</strong>
+        </div>
+      </div>
+
+      <div class="alert-box" id="alertBox">
+        No active emergency alerts. GuardIQ is ready to monitor the next trip.
+      </div>
+
+      <div class="map-box dashboard-map">
+        <div class="map-grid"></div>
+        <div class="map-overlay">
+          <span>Fleet Map</span>
+          <span id="riskLevel">Risk: Low</span>
+        </div>
+
+        <div class="road road-a"></div>
+        <div class="road road-b"></div>
+        <div class="route-line"></div>
+
+        <div class="map-dot dashboard-dot" id="dashMapDot"></div>
+        <div class="map-pin-label dashboard-label" id="dashPinLabel">GIQ-204</div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="info-box">
+          <span>Exact location</span>
+          <strong id="exactLocation">Pretoria CBD Depot</strong>
+        </div>
+        <div class="info-box">
+          <span>Response status</span>
+          <strong id="recoveryStatus">No dispatch required</strong>
+        </div>
+        <div class="info-box full-width">
+          <span>Recommended action</span>
+          <strong id="nextAction">Start a monitored delivery trip.</strong>
+        </div>
+      </div>
+
+      <div class="dispatch-row">
+        <button id="dispatchBtn" class="dispatch-btn">Dispatch Response Team</button>
+      </div>
+
+      <h3>Activity Log</h3>
+      <ul id="activityLog" class="compact-log">
+        <li>No trip activity yet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
